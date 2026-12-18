@@ -20,7 +20,9 @@
         "Command": {
           "command": "./bin/rbt",
           "args": [
-            "{\"workload\": \"${workload}\", \"strategy\": \"${strategy}\", \"property\": \"prop_${property}\", \"timeout\": ${timeout}}"
+            "{\"workload\": \"${workload}\", \"strategy\": \"${strategy}\", \"property\": \"prop_${property}\", \"timeout\": ${timeout}}",
+            "--seed",
+            "${seed}"
           ],
           "run_at": "${workload_path}"
         }
@@ -32,6 +34,18 @@
           "command": "./bin/rbt-sampler",
           "args": [
             "{\"sstrategy\": \"${strategy}\", \"sproperty\": \"prop_${property}\", \"stests\": ${tests}}"
+          ],
+          "run_at": "${workload_path}"
+        }
+      }
+    ],
+    "test": [
+      {
+        "Command": {
+          "command": "./bin/rbt-serialized",
+          "args": [
+            "${inputs}",
+            "${property}"
           ],
           "run_at": "${workload_path}"
         }
