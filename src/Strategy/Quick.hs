@@ -9,6 +9,7 @@ import Etna.Lib
 import GHC.Generics
 import Generic.Random
 import Impl
+import Seed (qcSeeded)
 import Spec
 import Test.QuickCheck as QC hiding (Result)
 
@@ -42,7 +43,7 @@ instance Arbitrary Color where
   shrink = genericShrink
 
 $( mkStrategies
-     [|qcRunArb qcDefaults Naive|]
+     [|qcRunArb (qcSeeded qcDefaults) Naive|]
      [ 'prop_InsertValid,
        'prop_DeleteValid,
        'prop_InsertPost,

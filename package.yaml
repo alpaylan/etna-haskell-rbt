@@ -24,6 +24,19 @@ executables:
             - -with-rtsopts=-N
         dependencies:
             - etna-rbt
+    rbt-serialized:
+        main: Main.hs
+        source-dirs: app/rbt-serialized
+        ghc-options:
+            - -threaded
+            - -rtsopts
+            - -with-rtsopts=-N
+        dependencies:
+            - etna-rbt
+            - aeson
+            - bytestring
+            - clock
+            - directory
     rbt-sampler:
         main: Main.hs
         source-dirs: app/rbt-sampler

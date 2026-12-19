@@ -8,6 +8,7 @@ module Strategy.Correct where
 import Etna.Lib
 import GHC.Generics (Generic)
 import Impl
+import Seed (qcSeeded)
 import Spec
 import Test.QuickCheck hiding (Result)
 
@@ -57,7 +58,7 @@ instance Arbitrary Val where
   arbitrary = Val <$> arbitrary
 
 $( mkStrategies
-     [|qcRunArb qcDefaults Naive|]
+     [|qcRunArb (qcSeeded qcDefaults) Naive|]
      [ 'prop_InsertValid,
        'prop_DeleteValid,
        'prop_InsertPost,
