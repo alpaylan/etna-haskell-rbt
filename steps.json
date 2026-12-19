@@ -24,7 +24,10 @@
             "--seed",
             "${seed}"
           ],
-          "run_at": "${workload_path}"
+          "run_at": "${workload_path}",
+          "env": {
+            "ETNA_SHRINKS": "${shrink_budget}"
+          }
         }
       }
     ],
